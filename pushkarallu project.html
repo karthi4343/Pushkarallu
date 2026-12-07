@@ -1,0 +1,899 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pushkaralu Rescue Department</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0d1117;
+    color: #e6edf3;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 270px;
+    background: #010409;
+    border-right: 1px solid #30363d;
+    padding: 20px 15px;
+    position: fixed;
+    height: 100vh;
+    z-index: 10;
+    animation: slideIn 0.6s ease;
+}
+
+/* AP-INSPIRED PROJECT LOGO */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 5px 22px;
+    border-bottom: 1px solid #30363d;
+    margin-bottom: 20px;
+}
+
+.brand-logo {
+    width: 58px;
+    height: 58px;
+    border: 2px solid #d4a72c;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #173d32, #10251f);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    flex-shrink: 0;
+    box-shadow: 0 0 15px #d4a72c33;
+    animation: logoGlow 3s infinite alternate;
+}
+
+.brand-logo span:first-child {
+    font-size: 19px;
+}
+
+.logo-icon {
+    color: #f0c75e;
+    font-size: 15px;
+}
+
+.brand-text h2 {
+    font-size: 14px;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.brand-text p {
+    font-size: 11px;
+    color: #d4a72c;
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+.brand-text small {
+    display: block;
+    font-size: 9px;
+    color: #8b949e;
+    margin-top: 5px;
+}
+
+.nav-title {
+    color: #8b949e;
+    font-size: 11px;
+    margin: 20px 10px 12px;
+}
+
+.nav button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 5px 0;
+    text-align: left;
+    background: transparent;
+    color: #c9d1d9;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav button:hover,
+.nav button.active {
+    background: #21262d;
+    color: #58a6ff;
+    transform: translateX(5px);
+}
+
+.sidebar-footer {
+    position: absolute;
+    bottom: 25px;
+    color: #8b949e;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* MAIN */
+.main {
+    margin-left: 270px;
+    width: calc(100% - 270px);
+}
+
+.topbar {
+    min-height: 65px;
+    border-bottom: 1px solid #30363d;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 30px;
+    background: #010409;
+}
+
+.topbar span {
+    color: #58a6ff;
+    font-weight: bold;
+}
+
+.profile {
+    font-size: 13px;
+    color: #c9d1d9;
+}
+
+.content {
+    padding: 30px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    animation: pageEnter 0.5s ease;
+}
+
+h1 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #8b949e;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+/* DASHBOARD CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: #161b22;
+    border: 1px solid #30363d;
+    padding: 22px;
+    border-radius: 9px;
+    animation: cardEnter 0.7s ease both;
+    transition: 0.3s;
+}
+
+.card:nth-child(2) { animation-delay: 0.1s; }
+.card:nth-child(3) { animation-delay: 0.2s; }
+.card:nth-child(4) { animation-delay: 0.3s; }
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #58a6ff;
+    box-shadow: 0 8px 20px #00000055;
+}
+
+.card p {
+    color: #8b949e;
+    font-size: 13px;
+}
+
+.card h2 {
+    font-size: 29px;
+    margin: 13px 0 5px;
+}
+
+.blue { color: #58a6ff; }
+.green { color: #3fb950; }
+.red { color: #f85149; }
+.orange { color: #d29922; }
+
+/* PANELS */
+.panel {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 9px;
+    margin-bottom: 25px;
+    overflow-x: auto;
+    animation: fadeUp 0.7s ease both;
+}
+
+.panel-header {
+    padding: 17px 20px;
+    border-bottom: 1px solid #30363d;
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+th, td {
+    padding: 15px 18px;
+    text-align: left;
+    border-bottom: 1px solid #30363d;
+    font-size: 13px;
+}
+
+th {
+    color: #8b949e;
+    font-weight: normal;
+}
+
+td {
+    color: #c9d1d9;
+}
+
+tr:hover td {
+    background: #21262d;
+}
+
+.status {
+    padding: 5px 9px;
+    border-radius: 15px;
+    font-size: 11px;
+}
+
+.active-status {
+    background: #123c2a;
+    color: #3fb950;
+    animation: statusPulse 2s infinite;
+}
+
+.pending {
+    background: #493b16;
+    color: #d29922;
+}
+
+.danger {
+    background: #4b2023;
+    color: #ff7b72;
+}
+
+/* BUTTONS */
+button.action {
+    background: #238636;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 5px 0;
+    transition: 0.3s;
+}
+
+button.action:hover {
+    background: #2ea043;
+    transform: scale(1.04);
+}
+
+/* FORMS */
+input, select {
+    background: #0d1117;
+    color: white;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    padding: 12px;
+    width: 100%;
+    margin: 10px 0 17px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: #58a6ff;
+    box-shadow: 0 0 8px #58a6ff44;
+}
+
+.form-box {
+    max-width: 550px;
+    background: #161b22;
+    padding: 25px;
+    border: 1px solid #30363d;
+    border-radius: 9px;
+    animation: fadeUp 0.7s ease;
+}
+
+.form-box label {
+    font-size: 13px;
+    color: #c9d1d9;
+}
+
+.result {
+    padding: 18px;
+    margin-top: 20px;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    display: none;
+    line-height: 2;
+    animation: fadeUp 0.4s ease;
+}
+
+.mobile-menu {
+    display: none;
+}
+
+/* ANIMATIONS */
+@keyframes slideIn {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes logoGlow {
+    from { box-shadow: 0 0 5px #d4a72c33; }
+    to { box-shadow: 0 0 18px #d4a72c99; }
+}
+
+@keyframes statusPulse {
+    50% { opacity: 0.65; }
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width: 850px) {
+    .sidebar {
+        display: none;
+    }
+
+    .sidebar.show {
+        display: block;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mobile-menu {
+        display: block;
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 22px;
+        cursor: pointer;
+    }
+
+    .content {
+        padding: 18px;
+    }
+}
+
+@media(max-width: 450px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        padding: 12px;
+    }
+
+    .profile {
+        font-size: 11px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <div class="brand-logo">
+            <span>AP</span>
+            <span class="logo-icon">✚</span>
+        </div>
+
+        <div class="brand-text">
+            <h2>PUSHKARALLU</h2>
+            <p>RESCUE DEPARTMENT</p>
+            <small>STUDENT PROJECT • DEMO PORTAL</small>
+        </div>
+    </div>
+
+    <div class="nav-title">WORKSPACE</div>
+
+    <div class="nav">
+        <button class="active" onclick="showPage('dashboard',this)">▦ Dashboard</button>
+        <button onclick="showPage('teams',this)">♟ Rescue Teams</button>
+        <button onclick="showPage('emergency',this)">⚠ Emergency Reports</button>
+        <button onclick="showPage('operations',this)">◈ Rescue Operations</button>
+        <button onclick="showPage('qr',this)">▣ QR Identification</button>
+        <button onclick="showPage('officials',this)">♙ Officials</button>
+        <button onclick="showPage('reports',this)">▤ Reports</button>
+    </div>
+
+    <div class="sidebar-footer">
+        Pushkaralu Rescue System<br>
+        Demonstration Version 1.0
+    </div>
+
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+    <header class="topbar">
+        <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+        <span>Pushkaralu / Rescue Portal</span>
+        <div class="profile">🛡 Demo Department Portal</div>
+    </header>
+
+    <div class="content">
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page active">
+
+        <h1>Rescue Dashboard</h1>
+        <p class="description">Overview of Pushkaralu rescue department activities.</p>
+
+        <div class="cards">
+
+            <div class="card">
+                <p>Total Rescue Teams</p>
+                <h2 class="blue">24</h2>
+                <p>Registered teams</p>
+            </div>
+
+            <div class="card">
+                <p>Active Operations</p>
+                <h2 class="green">08</h2>
+                <p>Ongoing operations</p>
+            </div>
+
+            <div class="card">
+                <p>Emergency Reports</p>
+                <h2 class="red">12</h2>
+                <p>Demo report records</p>
+            </div>
+
+            <div class="card">
+                <p>Available Units</p>
+                <h2 class="orange">16</h2>
+                <p>Available rescue teams</p>
+            </div>
+
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">Recent Emergency Reports</div>
+            <table>
+                <tr>
+                    <th>Report ID</th>
+                    <th>Location</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td>ER-101</td>
+                    <td>River Ghat A</td>
+                    <td>Medical Assistance</td>
+                    <td><span class="status active-status">Responding</span></td>
+                </tr>
+                <tr>
+                    <td>ER-102</td>
+                    <td>North Ghat</td>
+                    <td>Missing Person</td>
+                    <td><span class="status pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>ER-103</td>
+                    <td>Central Area</td>
+                    <td>First Aid</td>
+                    <td><span class="status active-status">Completed</span></td>
+                </tr>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- RESCUE TEAMS -->
+    <section id="teams" class="page">
+
+        <h1>Rescue Teams</h1>
+        <p class="description">Department team information and availability.</p>
+
+        <div class="panel">
+            <div class="panel-header">Registered Rescue Teams</div>
+            <table>
+                <tr>
+                    <th>Team ID</th>
+                    <th>Team Name</th>
+                    <th>Location</th>
+                    <th>Members</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td>RT-01</td>
+                    <td>River Rescue Team</td>
+                    <td>Ghat A</td>
+                    <td>8</td>
+                    <td><span class="status active-status">Available</span></td>
+                </tr>
+                <tr>
+                    <td>RT-02</td>
+                    <td>Medical Support</td>
+                    <td>Ghat B</td>
+                    <td>6</td>
+                    <td><span class="status danger">On Duty</span></td>
+                </tr>
+                <tr>
+                    <td>RT-03</td>
+                    <td>Emergency Team</td>
+                    <td>Central Zone</td>
+                    <td>7</td>
+                    <td><span class="status active-status">Available</span></td>
+                </tr>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- EMERGENCY REPORTS -->
+    <section id="emergency" class="page">
+
+        <h1>Emergency Reports</h1>
+        <p class="description">Register a demonstration emergency report.</p>
+
+        <div class="form-box">
+            <label>Report ID</label>
+            <input id="reportId" placeholder="Example: ER-104">
+
+            <label>Emergency Location</label>
+            <input id="location" placeholder="Enter location">
+
+            <label>Emergency Category</label>
+            <select id="category">
+                <option>Medical Assistance</option>
+                <option>Missing Person</option>
+                <option>First Aid</option>
+                <option>Other Emergency</option>
+            </select>
+
+            <label>Description</label>
+            <input id="details" placeholder="Enter report details">
+
+            <button class="action" onclick="addReport()">Submit Report</button>
+        </div>
+
+        <div class="panel" style="margin-top:25px">
+            <div class="panel-header">New Reports</div>
+            <table id="reportTable">
+                <tr>
+                    <th>ID</th>
+                    <th>Location</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                </tr>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- OPERATIONS -->
+    <section id="operations" class="page">
+
+        <h1>Rescue Operations</h1>
+        <p class="description">Monitor rescue department operations.</p>
+
+        <div class="panel">
+            <div class="panel-header">Operation Records</div>
+            <table>
+                <tr>
+                    <th>Operation ID</th>
+                    <th>Assigned Team</th>
+                    <th>Zone</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td>OP-001</td>
+                    <td>River Rescue Team</td>
+                    <td>Zone A</td>
+                    <td><span class="status active-status">Active</span></td>
+                </tr>
+                <tr>
+                    <td>OP-002</td>
+                    <td>Medical Support</td>
+                    <td>Zone B</td>
+                    <td><span class="status pending">Monitoring</span></td>
+                </tr>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- QR IDENTIFICATION -->
+    <section id="qr" class="page">
+
+        <h1>QR Identification</h1>
+        <p class="description">Search fictional pilgrim records using a QR identification code.</p>
+
+        <div class="form-box">
+            <h3>▣ Pilgrim Verification</h3>
+            <br>
+
+            <label>Enter QR Identification Number</label>
+            <input id="qrInput" placeholder="Example: PIL-1001">
+
+            <button class="action" onclick="verifyQR()">Verify Identity</button>
+
+            <div class="result" id="qrResult"></div>
+        </div>
+
+        <p class="description" style="margin-top:20px">
+            Demo QR IDs: PIL-1001, PIL-1002, PIL-1003
+        </p>
+
+    </section>
+
+    <!-- OFFICIALS -->
+    <section id="officials" class="page">
+
+        <h1>Department Officials</h1>
+        <p class="description">Fictional department personnel records.</p>
+
+        <div class="panel">
+            <div class="panel-header">Officials Directory</div>
+            <table>
+                <tr>
+                    <th>Official ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Role</th>
+                </tr>
+                <tr>
+                    <td>OF-001</td>
+                    <td>Ravi Kumar</td>
+                    <td>Rescue</td>
+                    <td>Supervisor</td>
+                </tr>
+                <tr>
+                    <td>OF-002</td>
+                    <td>Arjun Reddy</td>
+                    <td>Medical</td>
+                    <td>Team Officer</td>
+                </tr>
+                <tr>
+                    <td>OF-003</td>
+                    <td>Suresh Rao</td>
+                    <td>Emergency</td>
+                    <td>Coordinator</td>
+                </tr>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- REPORTS -->
+    <section id="reports" class="page">
+
+        <h1>Department Reports</h1>
+        <p class="description">Summary of demonstration department activities.</p>
+
+        <div class="cards">
+            <div class="card">
+                <p>Registered Teams</p>
+                <h2 class="blue">24</h2>
+            </div>
+            <div class="card">
+                <p>Completed Operations</p>
+                <h2 class="green">18</h2>
+            </div>
+            <div class="card">
+                <p>Medical Support Units</p>
+                <h2 class="orange">06</h2>
+            </div>
+            <div class="card">
+                <p>Pending Reports</p>
+                <h2 class="red">04</h2>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">Department Summary</div>
+            <p style="padding:20px;color:#8b949e">
+                This section displays sample rescue department statistics.
+                Connect a backend database to display real-time information.
+            </p>
+        </div>
+
+    </section>
+
+    </div>
+</main>
+</div>
+
+<script>
+
+// SIDEBAR NAVIGATION
+function showPage(pageId, button) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    document.querySelectorAll(".nav button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    document.getElementById("sidebar").classList.remove("show");
+}
+
+// MOBILE MENU
+function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("show");
+}
+
+// ADD EMERGENCY REPORT
+function addReport() {
+
+    let id = document.getElementById("reportId").value.trim();
+    let location = document.getElementById("location").value.trim();
+    let category = document.getElementById("category").value;
+    let details = document.getElementById("details").value.trim();
+
+    if (!id || !location || !details) {
+        alert("Please fill all fields.");
+        return;
+    }
+
+    let table = document.getElementById("reportTable");
+    let row = table.insertRow(-1);
+
+    [id, location, category, "Pending"].forEach(value => {
+        let cell = row.insertCell();
+        cell.textContent = value;
+    });
+
+    document.getElementById("reportId").value = "";
+    document.getElementById("location").value = "";
+    document.getElementById("details").value = "";
+
+    alert("Demo report added successfully!");
+}
+
+// QR IDENTIFICATION DEMO
+function verifyQR() {
+
+    let id = document.getElementById("qrInput").value.trim().toUpperCase();
+    let result = document.getElementById("qrResult");
+
+    let pilgrims = {
+        "PIL-1001": {
+            name: "Kiran Kumar",
+            age: 35,
+            group: "Family Group",
+            zone: "Ghat A"
+        },
+
+        "PIL-1002": {
+            name: "Anil Kumar",
+            age: 42,
+            group: "Group B",
+            zone: "Ghat B"
+        },
+
+        "PIL-1003": {
+            name: "Ramesh Rao",
+            age: 28,
+            group: "Family Group",
+            zone: "Central Zone"
+        }
+    };
+
+    result.style.display = "block";
+
+    if (pilgrims[id]) {
+
+        let person = pilgrims[id];
+
+        result.innerHTML = `
+            <h3 style="color:#3fb950">✓ Demo Record Found</h3>
+            Name: ${person.name}<br>
+            Age: ${person.age}<br>
+            Group: ${person.group}<br>
+            Assigned Zone: ${person.zone}<br>
+            Identification: ${id}
+        `;
+
+    } else {
+
+        result.innerHTML = `
+            <h3 style="color:#f85149">Record Not Found</h3>
+            Please check the identification number.
+        `;
+    }
+}
+
+</script>
+
+</body>
+</html>
